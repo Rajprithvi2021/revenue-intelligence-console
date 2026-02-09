@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Account {
+  id       String   @id
+  name     String
+  industry String
+  segment  String
+  deals    Deal[]
+}
+
+model Rep {
+  id    String @id
+  name  String
+  deals Deal[]
+}
+
+model Deal {
+  id         String    @id
+  stage      String
+  amount     Int?
+  createdAt DateTime
+  closedAt  DateTime?
+  accountId String
+  repId     String
+
+  account   Account   @relation(fields: [accountId], references: [id])
+  rep       Rep       @relation(fields: [repId], references: [id])
+  activities Activity[]
+}
+
+model Activity {
+  id        String   @id
+  type      String
+  timestamp DateTime
+  dealId    String
+  deal      Deal     @relation(fields: [dealId], references: [id])
+}
+
+model Target {
+  month  String @id
+  target Int
+}
